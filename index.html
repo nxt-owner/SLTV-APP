@@ -4,341 +4,674 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SLTV – Stream Your Favorite Sri Lankan Shows & Live Channels</title>
+    <title>SLTV – Stream Sri Lankan Live TV, Dramas &amp; Films</title>
     <meta name="description"
-        content="Watch Sri Lankan dramas, movies, and live TV all in one place. SL TV brings you the best of local entertainment, anytime, anywhere.">
+        content="Watch Sri Lankan dramas, movies, and live TV all in one place. SLTV brings you local entertainment anytime on Mobile and Android TV.">
     <meta name="keywords"
         content="SL TV, Sri Lankan TV, Watch Online, Live TV Sri Lanka, Sinhala Dramas, SLTV App, Tech Lasiya">
     <meta name="author" content="Tech Lasiya">
-    <meta name="theme-color" content="#0a0a0a">
+    <meta name="theme-color" content="#05030a">
 
     <!-- Open Graph -->
-    <meta property="og:title" content="SLTV | Stream Your Favorite Sri Lankan Shows & Live Channels">
+    <meta property="og:title" content="SLTV | Stream Sri Lankan Live TV, Dramas & Films">
     <meta property="og:description"
-        content="Enjoy Sri Lankan shows, movies, and live TV on SL TV. Download the app now and never miss an episode!">
+        content="Enjoy Sri Lankan shows, movies, and live TV on SLTV. Download now for Mobile & Android TV.">
     <meta property="og:image"
         content="https://raw.githubusercontent.com/nxt-owner/SLTV-APP/refs/heads/main/images/Og.jpg">
     <meta property="og:url" content="https://sltvapp.techlasiya.com">
     <meta property="og:type" content="website">
 
-    <!-- Favicon and Fonts -->
-    <link rel="icon" href="app.png">
+    <!-- Favicon & Fonts -->
+    <link rel="icon" href="images/logo/logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
         rel="stylesheet">
 
-    <!-- Icons (Minimal) -->
+    <!-- Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <!-- Custom CSS -->
+    <!-- Stylesheet -->
     <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
-    <!-- Animated Background -->
-    <div class="bg-blob blob-1"></div>
-    <div class="bg-blob blob-2"></div>
+    <!-- Scroll Progress -->
+    <div class="scroll-line" id="scrollLine" aria-hidden="true"></div>
+
+    <!-- Interactive WebGL Fluid Shader + Glowing Particle Canvas -->
+    <div class="webgl-stage" aria-hidden="true">
+        <canvas id="shaderCanvas"></canvas>
+        <canvas id="particleCanvas"></canvas>
+    </div>
+    <div class="vignette-layer" aria-hidden="true"></div>
 
     <!-- Navigation -->
-    <nav>
-        <div class="logo">
-            <a href="#"><img src="images/app%20land.png" alt="SLTV Logo"></a>
-        </div>
-        <ul class="nav-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#features">Features</a></li>
-            <li><a href="#download">Download</a></li>
-            <li><a href="livetv/index.html">Live TV</a></li>
-            <li><a href="policy/index.html">Privacy</a></li>
-        </ul>
-        <a href="#download" class="btn btn-primary" style="padding: 0.6rem 1.2rem; font-size: 0.8rem;">GET APP</a>
-    </nav>
+    <header class="site-header" id="siteHeader">
+        <div class="container">
+            <div class="header-shell">
+                <a href="#home" class="brand" aria-label="SLTV Home">
+                    <img src="images/logo/logo.png" alt="SLTV Logo" class="brand-icon">
+                    <span>SLTV</span>
+                </a>
 
-    <!-- Hero Section -->
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#showcase">Features</a></li>
+                    <li><a href="#platforms">Platforms</a></li>
+                    <li><a href="#download">Download</a></li>
+                    <li><a href="livetv/index.html">Live TV</a></li>
+                    <li><a href="policy/index.html">Privacy</a></li>
+                </ul>
+
+                <div class="header-actions">
+                    <a href="#download" class="btn btn-glow btn-sm">
+                        <i class="fa fa-download"></i>
+                        <span>Get App</span>
+                    </a>
+                    <button class="menu-btn" id="menuBtn" aria-label="Toggle Menu" aria-expanded="false">
+                        <i class="fa fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
     <section class="hero" id="home">
-        <div class="hero-content">
-            <h1>The Best Free TV App In Sri Lanka</h1>
-            <p>Discover endless entertainment with SLTV – your gateway to the latest Sinhala, Tamil, and English TV
-                shows, movies, and live channels. Watch anytime, anywhere with high-quality streaming and zero
-                buffering.</p>
-            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-                <a href="#download" class="btn btn-primary"><i class="fa fa-download"></i> DOWNLOAD NOW</a>
-                <a href="https://t.me/sltvapp" target="_blank" class="btn btn-outline"><i class="fab fa-telegram"></i>
-                    JOIN TELEGRAM</a>
-            </div>
-        </div>
-        <div class="hero-image">
-            <img src="images/mockups/01_2.png" alt="SLTV App Mockup">
-        </div>
-    </section>
+        <div class="container">
+            <div class="hero-intro">
+                <div class="hero-badge">
+                    <span class="live-dot"></span>
+                    <span>LIVE • SRI LANKA'S STREAMING UNIVERSE</span>
+                </div>
 
-    <!-- Features Section -->
-    <section class="features" id="features">
-        <div class="section-title">
-            <h2>Why Choose SLTV?</h2>
-            <div class="divider"></div>
-            <p
-                style="color: var(--text-muted); margin-top: 1.5rem; max-width: 800px; margin-left: auto; margin-right: auto;">
-                Welcome to the comprehensive guide of <strong>SLTV</strong>, the premier Live TV and Film streaming
-                platform optimized for both Mobile and Android TV.
-            </p>
-        </div>
+                <h1>Sri Lankan TV.<br><span class="glow-text">In Pure Flow.</span></h1>
 
-        <div class="h-viewport">
-            <div class="h-track">
-                <div class="h-item active" data-index="0">
-                    <img src="images/doc/introducing.jpg" alt="Introducing SLTV">
-                </div>
-                <div class="h-item" data-index="1">
-                    <img src="images/doc/ultimate_stream_platform.jpg" alt="Ultimate Stream Platform">
-                </div>
-                <div class="h-item" data-index="2">
-                    <img src="images/doc/unlimited_live_tv_&_films.jpg" alt="Unlimited Content">
-                </div>
-                <div class="h-item" data-index="3">
-                    <img src="images/doc/Stream_with_confidance.jpg" alt="Stream with Confidence">
-                </div>
-                <div class="h-item" data-index="4">
-                    <img src="images/doc/bigscreen_smart_control.jpg" alt="Smart Control">
-                </div>
-                <div class="h-item" data-index="5">
-                    <img src="images/doc/poword_at_your_fingerprints.jpg" alt="Player Control">
-                </div>
-                <div class="h-item" data-index="6">
-                    <img src="images/doc/find_it_in_flash.jpg" alt="Fast Search">
-                </div>
-                <div class="h-item" data-index="7">
-                    <img src="images/doc/yourstyle_yourstatus.jpg" alt="Personalization">
-                </div>
-                <div class="h-item" data-index="8">
-                    <img src="images/doc/always_improving.jpg" alt="Regular Updates">
+                <p>
+                    Watch live Sinhala, Tamil &amp; English channels, trending dramas, and on-demand films in one
+                    fluid, ultra-fast streaming app for Mobile and Android TV.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#download" class="btn btn-glow">
+                        <i class="fa fa-download"></i>
+                        <span>Get SLTV App</span>
+                    </a>
+                    <a href="livetv/index.html" class="btn btn-glass">
+                        <i class="fa fa-play"></i>
+                        <span>Watch Live Web TV</span>
+                    </a>
+                    <a href="https://t.me/sltvapp" target="_blank" rel="noopener noreferrer" class="btn btn-glass">
+                        <i class="fab fa-telegram"></i>
+                        <span>Telegram</span>
+                    </a>
                 </div>
             </div>
 
-            <div class="h-dots">
-                <div class="h-dot active" data-index="0"></div>
-                <div class="h-dot" data-index="1"></div>
-                <div class="h-dot" data-index="2"></div>
-                <div class="h-dot" data-index="3"></div>
-                <div class="h-dot" data-index="4"></div>
-                <div class="h-dot" data-index="5"></div>
-                <div class="h-dot" data-index="6"></div>
-                <div class="h-dot" data-index="7"></div>
-                <div class="h-dot" data-index="8"></div>
+            <div class="cinema-wrap reveal">
+                <div class="cinema-card" id="cinemaCard">
+                    <div class="cinema-card-inner">
+                        <img src="images/doc/introducing.jpg" alt="SLTV Streaming Experience">
+                    </div>
+                </div>
             </div>
-        </div>
 
-        <!-- Key Benefits -->
-        <div style="margin-top: 6rem;">
-            <div class="section-title">
-                <h2>Key Benefits for You</h2>
-                <div class="divider"></div>
-            </div>
-            <div class="download-grid" style="margin-top: 3rem;">
-                <div class="dl-card">
-                    <i class="fa fa-gem"></i>
-                    <div class="dl-title">Premium Aesthetics</div>
-                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">Glassmorphic UI with
-                        smooth gradients.</p>
+            <div class="hero-stats reveal">
+                <div class="stat-box">
+                    <strong>50+ Channels</strong>
+                    <span>Sinhala, Tamil &amp; English</span>
                 </div>
-                <div class="dl-card">
-                    <i class="fa fa-shuffle"></i>
-                    <div class="dl-title">Seamless Switching</div>
-                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">Continue watching
-                        across mobile and TV.</p>
+                <div class="stat-box">
+                    <strong>360p – 1080p</strong>
+                    <span>Adaptive Quality &amp; PiP</span>
                 </div>
-                <div class="dl-card">
-                    <i class="fa fa-gauge-high"></i>
-                    <div class="dl-title">Data Efficiency</div>
-                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">Optimized caching for
-                        faster loading.</p>
+                <div class="stat-box">
+                    <strong>Mobile &amp; TV</strong>
+                    <span>Touch + Remote Control</span>
                 </div>
-                <div class="dl-card">
-                    <i class="fa fa-shield-halved"></i>
-                    <div class="dl-title">Reliability & Security</div>
-                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">Secure DRM and
-                        automatic recovery.</p>
+                <div class="stat-box">
+                    <strong>100% Free</strong>
+                    <span>Auto-Updating Streams</span>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Download Section -->
-    <section class="download" id="download">
-        <div class="section-title">
-            <h2>Download SLTV App</h2>
-            <div class="divider"></div>
-            <p style="color: var(--text-muted); margin-top: 1rem;">Choose the version that matches your device.</p>
-        </div>
-        <div class="download-grid">
-            <div class="dl-card">
-                <i class="fa-brands fa-android"></i>
-                <div class="dl-title">Mobile App (V1.4.7)</div>
-                <a href="https://github.com/nxt-owner/SLTV-APP/releases/download/V1.4.7/V1.4.7.apk"
-                    class="btn btn-primary" style="width: 100%; justify-content: center;">MOBILE APK</a>
+    <!-- Interactive Feature Showcase -->
+    <section class="section" id="showcase">
+        <div class="container">
+            <div class="section-header reveal">
+                <div>
+                    <span class="kicker">Inside SLTV</span>
+                    <h2>Built for speed, control, and clarity.</h2>
+                </div>
+                <p>Select any feature below to explore live channels, search, playback controls, and TV support.</p>
             </div>
 
-            <div class="dl-card">
-                <i class="fa fa-tv"></i>
-                <div class="dl-title">Old Version V1.4.5</div>
-                <a href="https://github.com/nxt-owner/SLTV-APP/releases/download/V1.4.5/V1.4.5.apk"
-                    class="btn btn-primary" style="width: 100%; justify-content: center;">Old App</a>
+            <div class="story-grid reveal">
+                <div class="chapter-list" role="tablist" aria-label="SLTV feature chapters">
+                    <button class="chapter-btn active" data-index="0" role="tab" aria-selected="true">
+                        <span class="chapter-num">01</span>
+                        <span>
+                            <span class="chapter-title">Unlimited Live TV &amp; Films</span>
+                            <span class="chapter-sub">50+ local channels alongside curated on-demand film collections.</span>
+                        </span>
+                    </button>
+
+                    <button class="chapter-btn" data-index="1" role="tab" aria-selected="false">
+                        <span class="chapter-num">02</span>
+                        <span>
+                            <span class="chapter-title">Find It in a Flash</span>
+                            <span class="chapter-sub">Live search, real-time filtering, and instant category browsing.</span>
+                        </span>
+                    </button>
+
+                    <button class="chapter-btn" data-index="2" role="tab" aria-selected="false">
+                        <span class="chapter-num">03</span>
+                        <span>
+                            <span class="chapter-title">Power at Your Fingertips</span>
+                            <span class="chapter-sub">Quality selector, Picture-in-Picture mode, and touch gestures.</span>
+                        </span>
+                    </button>
+
+                    <button class="chapter-btn" data-index="3" role="tab" aria-selected="false">
+                        <span class="chapter-num">04</span>
+                        <span>
+                            <span class="chapter-title">Big Screen Smart Control</span>
+                            <span class="chapter-sub">Native Android TV navigation crafted for living-room remotes.</span>
+                        </span>
+                    </button>
+
+                    <button class="chapter-btn" data-index="4" role="tab" aria-selected="false">
+                        <span class="chapter-num">05</span>
+                        <span>
+                            <span class="chapter-title">Your Style, Your Status</span>
+                            <span class="chapter-sub">Sleek Dark &amp; Clean Light themes with Google Sign-In sync.</span>
+                        </span>
+                    </button>
+
+                    <button class="chapter-btn" data-index="5" role="tab" aria-selected="false">
+                        <span class="chapter-num">06</span>
+                        <span>
+                            <span class="chapter-title">Stream With Confidence</span>
+                            <span class="chapter-sub">HLS &amp; DASH playback with low latency and automatic recovery.</span>
+                        </span>
+                    </button>
+                </div>
+
+                <div class="story-stage">
+                    <div class="story-media">
+                        <img id="storyImg" src="images/doc/unlimited_live_tv_&_films.jpg"
+                            alt="Unlimited Live TV and Films on SLTV">
+                    </div>
+                    <div class="story-bar">
+                        <span class="story-caption" id="storyCaption">01 / 06 — Unlimited Live TV &amp; Films</span>
+                        <div class="story-arrows">
+                            <button class="arrow-btn" id="prevChapter" aria-label="Previous feature">
+                                <i class="fa fa-arrow-left"></i>
+                            </button>
+                            <button class="arrow-btn" id="nextChapter" aria-label="Next feature">
+                                <i class="fa fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Platforms -->
+    <section class="section" id="platforms">
+        <div class="container">
+            <div class="section-header centered reveal">
+                <span class="kicker">Every Screen</span>
+                <h2>One app for mobile &amp; big screen.</h2>
+                <p>Seamless viewing whether you are watching live sports on your phone or dramas on your TV.</p>
             </div>
 
-        </div>
+            <div class="platform-grid">
+                <article class="platform-card reveal">
+                    <div class="platform-thumb">
+                        <img src="images/doc/yourstyle_yourstatus.jpg" alt="SLTV Mobile Dark and Light Modes">
+                    </div>
+                    <div class="platform-body">
+                        <span class="platform-tag"><i class="fa fa-mobile-screen"></i> Android Mobile</span>
+                        <h3>Designed for one-hand speed</h3>
+                        <p>Switch effortlessly between Dark and Light themes, multitask with Picture-in-Picture, and
+                            control playback with smooth gestures.</p>
+                        <div class="feature-pills">
+                            <span>PiP Video Mode</span>
+                            <span>Dark &amp; Light UI</span>
+                            <span>Data Efficient</span>
+                        </div>
+                    </div>
+                </article>
 
-        <div
-            style="margin-top: 4rem; padding: 2rem; background: var(--bg-card); border-radius: 20px; border: 1px solid var(--glass-border);">
-            <h3>Need Help?</h3>
-            <p style="margin: 1rem 0; color: var(--text-muted);">If you encounter any issues during installation, join
-                our support community.</p>
-            <a href="https://t.me/sltvapp" class="btn btn-outline"><i class="fab fa-telegram"></i> JOIN TELEGRAM
-                SUPPORT</a>
+                <article class="platform-card reveal">
+                    <div class="platform-thumb">
+                        <img src="images/doc/bigscreen_smart_control.jpg" alt="SLTV on Android TV">
+                    </div>
+                    <div class="platform-body">
+                        <span class="platform-tag"><i class="fa fa-tv"></i> Android TV &amp; TV Box</span>
+                        <h3>Built for your TV remote</h3>
+                        <p>Crisp D-Pad navigation, widescreen channel shelves, and multi-player switching tailored for
+                            the living room.</p>
+                        <div class="feature-pills">
+                            <span>Remote D-Pad Ready</span>
+                            <span>Multi-Player Engine</span>
+                            <span>Auto Channel Sync</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Single Download Section -->
+    <section class="section" id="download">
+        <div class="container">
+            <div class="download-box reveal">
+                <img src="images/logo/logo.png" alt="SLTV App Icon" class="download-icon">
+                <h2>Download SLTV</h2>
+                <p>Universal Android APK compatible with smartphones, tablets, Android TV, and TV Boxes.</p>
+
+                <div class="download-cta-wrap">
+                    <a href="https://github.com/nxt-owner/SLTV-APP/releases/download/V1.5.0/V1.5.0.apk"
+                        class="btn btn-glow btn-lg">
+                        <i class="fa fa-download"></i>
+                        <span>Download APK (v1.5.0)</span>
+                    </a>
+                </div>
+
+                <div class="download-notes">
+                    <span><i class="fa fa-check-circle"></i> Free &amp; Lightweight</span>
+                    <span><i class="fa fa-mobile-screen"></i> Mobile &amp; Android TV</span>
+                    <span>Need help? <a href="https://t.me/sltvapp" target="_blank" rel="noopener noreferrer">Join Telegram Support</a></span>
+                </div>
+            </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer>
-        <div class="footer-logo">
-            <img src="images/app%20land.png" alt="SLTV Logo">
-        </div>
-        <div class="social-links">
-            <a href="https://t.me/sltvapp"><i class="fab fa-telegram"></i></a>
-            <a href="https://whatsapp.com/channel/0029VaEddji96H4YrDx1mR0H"><i class="fab fa-whatsapp"></i></a>
-            <a href="https://www.youtube.com/@Lasiya_Tech/featured"><i class="fab fa-youtube"></i></a>
-        </div>
-        <p class="copy">All Rights Reserved © 2025 SLTV App | Powered by Tech Lasiya</p>
-        <div style="margin-top: 1rem; display: flex; justify-content: center; gap: 1rem;">
-            <a href="policy/index.html"
-                style="color: var(--text-muted); text-decoration: none; font-size: 0.8rem;">Privacy Policy</a>
-            <a href="livetv/index.html" style="color: var(--text-muted); text-decoration: none; font-size: 0.8rem;">Live
-                TV</a>
+    <footer class="site-footer">
+        <div class="container footer-row">
+            <div class="footer-left">
+                <img src="images/logo/logo.png" alt="SLTV">
+                <span>© 2026 SLTV App • Powered by Tech Lasiya</span>
+            </div>
+
+            <div class="footer-nav">
+                <a href="livetv/index.html">Live TV</a>
+                <a href="policy/index.html">Privacy Policy</a>
+                <a href="https://t.me/sltvapp" target="_blank" rel="noopener noreferrer">Telegram</a>
+                <a href="https://whatsapp.com/channel/0029VaEddji96H4YrDx1mR0H" target="_blank"
+                    rel="noopener noreferrer">WhatsApp</a>
+                <a href="https://www.youtube.com/@Lasiya_Tech/featured" target="_blank"
+                    rel="noopener noreferrer">YouTube</a>
+            </div>
         </div>
     </footer>
 
     <script>
-        // Smooth Scrolling logic
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
-                });
+        // Scroll progress & header state
+        const header = document.getElementById('siteHeader');
+        const scrollLine = document.getElementById('scrollLine');
+        const menuBtn = document.getElementById('menuBtn');
+        const navMenu = document.getElementById('navMenu');
+
+        window.addEventListener('scroll', () => {
+            const top = window.scrollY;
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            scrollLine.style.width = (max > 0 ? (top / max) * 100 : 0) + '%';
+            header.classList.toggle('scrolled', top > 20);
+        }, { passive: true });
+
+        menuBtn.addEventListener('click', () => {
+            const open = navMenu.classList.toggle('open');
+            menuBtn.setAttribute('aria-expanded', open);
+            menuBtn.innerHTML = open ? '<i class="fa fa-xmark"></i>' : '<i class="fa fa-bars"></i>';
+        });
+
+        navMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('open');
+                menuBtn.setAttribute('aria-expanded', 'false');
+                menuBtn.innerHTML = '<i class="fa fa-bars"></i>';
             });
         });
 
-        // Intersection Observer for Animations
-        const observerOptions = {
-            threshold: 0.1
-        };
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (!target) return;
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
 
+        // Reveal on scroll
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    entry.target.style.opacity = "1";
-                    entry.target.style.transform = "translateY(0)";
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
                 }
             });
-        }, observerOptions);
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-        document.querySelectorAll('.h-item, .dl-card, .section-title').forEach(el => {
-            el.style.opacity = "0";
-            el.style.transform = "translateY(30px)";
-            el.style.transition = "all 0.6s ease-out";
-            observer.observe(el);
-        });
-
-        // 3D Horizontal Slider Logic
-        const hTrack = document.querySelector('.h-track');
-        const hItems = document.querySelectorAll('.h-item');
-        const hDots = document.querySelectorAll('.h-dot');
-        const hSection = document.querySelector('.features');
-        let hIndex = 0;
-        let isHScrolling = false;
-
-        function updateHScroller() {
-            const itemWidth = hItems[0].offsetWidth;
-            const gap = 48; // 3rem gap matching CSS
-            const scrollX = (window.innerWidth / 2) - (hIndex * (itemWidth + gap)) - (itemWidth / 2);
-
-            hTrack.style.transform = `translateX(${scrollX}px)`;
-
-            hItems.forEach((item, i) => {
-                const diff = i - hIndex;
-                const absDiff = Math.abs(diff);
-
-                // 3D Effect for side items
-                const rotateY = diff * -15;
-                const scale = 1 - (absDiff * 0.15);
-                const opacity = 1 - (absDiff * 0.3);
-                const translateZ = absDiff * -100;
-
-                item.style.transform = `rotateY(${rotateY}deg) scale(${scale}) translateZ(${translateZ}px)`;
-                item.style.opacity = opacity;
-                item.classList.toggle('active', i === hIndex);
+        // 3D Cinema Card Tilt on Pointer Move
+        const cinemaCard = document.getElementById('cinemaCard');
+        if (window.matchMedia('(pointer: fine)').matches && cinemaCard) {
+            cinemaCard.addEventListener('mousemove', (e) => {
+                const r = cinemaCard.getBoundingClientRect();
+                const dx = (e.clientX - r.left) / r.width - 0.5;
+                const dy = (e.clientY - r.top) / r.height - 0.5;
+                cinemaCard.style.transform = 'rotateY(' + (dx * 8) + 'deg) rotateX(' + (-dy * 6) + 'deg)';
             });
-
-            hDots.forEach((dot, i) => {
-                dot.classList.toggle('active', i === hIndex);
+            cinemaCard.addEventListener('mouseleave', () => {
+                cinemaCard.style.transform = 'rotateY(0deg) rotateX(0deg)';
             });
         }
 
-        function nextH() {
-            if (hIndex < hItems.length - 1) {
-                hIndex++;
-                updateHScroller();
+        // Interactive Feature Story Showcase
+        const chapters = [
+            {
+                src: 'images/doc/unlimited_live_tv_&_films.jpg',
+                alt: 'Unlimited Live TV and Films on SLTV',
+                caption: '01 / 06 — Unlimited Live TV & Films'
+            },
+            {
+                src: 'images/doc/find_it_in_flash.jpg',
+                alt: 'Find channels and movies in a flash',
+                caption: '02 / 06 — Find It in a Flash'
+            },
+            {
+                src: 'images/doc/poword_at_your_fingerprints.jpg',
+                alt: 'Quality control, PiP, and gesture playback',
+                caption: '03 / 06 — Power at Your Fingertips'
+            },
+            {
+                src: 'images/doc/bigscreen_smart_control.jpg',
+                alt: 'Android TV Big Screen Smart Control',
+                caption: '04 / 06 — Big Screen Smart Control'
+            },
+            {
+                src: 'images/doc/yourstyle_yourstatus.jpg',
+                alt: 'Dark and Light themes with Google Sign-In',
+                caption: '05 / 06 — Your Style, Your Status'
+            },
+            {
+                src: 'images/doc/Stream_with_confidance.jpg',
+                alt: 'HLS, DASH, and DRM protected streaming',
+                caption: '06 / 06 — Stream With Confidence'
             }
-        }
+        ];
 
-        function prevH() {
-            if (hIndex > 0) {
-                hIndex--;
-                updateHScroller();
-            }
-        }
+        const chapterBtns = document.querySelectorAll('.chapter-btn');
+        const storyImg = document.getElementById('storyImg');
+        const storyCaption = document.getElementById('storyCaption');
+        const prevChapter = document.getElementById('prevChapter');
+        const nextChapter = document.getElementById('nextChapter');
+        let activeChapter = 0;
 
-        // Mouse Wheel (Vertical to Horizontal)
-        hSection.addEventListener('wheel', (e) => {
-            // Check if we can scroll further horizontally
-            const isAtEnd = hIndex === hItems.length - 1;
-            const isAtStart = hIndex === 0;
-
-            if ((e.deltaY > 0 && isAtEnd) || (e.deltaY < 0 && isAtStart)) {
-                // Let the browser handle standard vertical scroll
-                return;
-            }
-
-            e.preventDefault();
-            if (isHScrolling) return;
-
-            isHScrolling = true;
-            if (e.deltaY > 0) nextH();
-            else prevH();
-
-            setTimeout(() => { isHScrolling = false; }, 600);
-        }, { passive: false });
-
-        // Dot Navigation
-        hDots.forEach(dot => {
-            dot.addEventListener('click', () => {
-                hIndex = parseInt(dot.dataset.index);
-                updateHScroller();
+        function setChapter(idx) {
+            activeChapter = (idx + chapters.length) % chapters.length;
+            const item = chapters[activeChapter];
+            chapterBtns.forEach((btn, i) => {
+                const current = i === activeChapter;
+                btn.classList.toggle('active', current);
+                btn.setAttribute('aria-selected', current);
             });
-        });
+            storyImg.style.opacity = '0';
+            setTimeout(() => {
+                storyImg.src = item.src;
+                storyImg.alt = item.alt;
+                storyCaption.textContent = item.caption;
+                storyImg.style.opacity = '1';
+            }, 140);
+        }
 
-        // Touch Support
-        let hTouchStartX = 0;
-        hSection.addEventListener('touchstart', e => { hTouchStartX = e.touches[0].clientX; });
-        hSection.addEventListener('touchend', e => {
-            const hTouchEndX = e.changedTouches[0].clientX;
-            if (hTouchStartX - hTouchEndX > 50) nextH();
-            if (hTouchEndX - hTouchStartX > 50) prevH();
+        chapterBtns.forEach(btn => {
+            btn.addEventListener('click', () => setChapter(parseInt(btn.dataset.index, 10)));
         });
+        prevChapter.addEventListener('click', () => setChapter(activeChapter - 1));
+        nextChapter.addEventListener('click', () => setChapter(activeChapter + 1));
 
-        window.addEventListener('resize', updateHScroller);
-        updateHScroller();
+        // ============================================================
+        // Interactive WebGL Fluid Shader + Glowing Particle System
+        // Colors: Deep Void + Royal Purple + Crimson Red
+        // ============================================================
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const pointer = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5, px: -999, py: -999 };
+
+        window.addEventListener('pointermove', (e) => {
+            pointer.tx = e.clientX / window.innerWidth;
+            pointer.ty = 1.0 - (e.clientY / window.innerHeight);
+            pointer.px = e.clientX;
+            pointer.py = e.clientY;
+        }, { passive: true });
+
+        // 1. WebGL Fluid Fragment Shader
+        (function initWebGLShader() {
+            const canvas = document.getElementById('shaderCanvas');
+            const gl = canvas.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'low-power' });
+            if (!gl || reducedMotion) return;
+
+            const vertSrc = `
+                attribute vec2 a_pos;
+                void main() {
+                    gl_Position = vec4(a_pos, 0.0, 1.0);
+                }
+            `;
+
+            const fragSrc = `
+                precision mediump float;
+                uniform vec2 u_res;
+                uniform float u_time;
+                uniform vec2 u_mouse;
+                uniform float u_scroll;
+
+                float hash(vec2 p) {
+                    return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+                }
+
+                float noise(vec2 p) {
+                    vec2 i = floor(p);
+                    vec2 f = fract(p);
+                    vec2 u = f * f * (3.0 - 2.0 * f);
+                    return mix(
+                        mix(hash(i + vec2(0.0, 0.0)), hash(i + vec2(1.0, 0.0)), u.x),
+                        mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+                        u.y
+                    );
+                }
+
+                float fbm(vec2 p) {
+                    float v = 0.0;
+                    float a = 0.5;
+                    mat2 rot = mat2(0.8, 0.6, -0.6, 0.8);
+                    for (int i = 0; i < 4; i++) {
+                        v += a * noise(p);
+                        p = rot * p * 2.02;
+                        a *= 0.5;
+                    }
+                    return v;
+                }
+
+                void main() {
+                    vec2 uv = gl_FragCoord.xy / u_res.xy;
+                    float aspect = u_res.x / max(u_res.y, 1.0);
+                    vec2 st = (uv - 0.5) * vec2(aspect, 1.0);
+
+                    float t = u_time * 0.18;
+                    vec2 m = (u_mouse - 0.5) * vec2(aspect, 1.0);
+                    float mouseDist = length(st - m);
+                    float ripple = exp(-mouseDist * 3.2) * 0.45;
+
+                    vec2 q = vec2(
+                        fbm(st * 1.4 + vec2(t, u_scroll * 0.4)),
+                        fbm(st * 1.4 + vec2(5.2, 1.3) - t * 0.7)
+                    );
+
+                    vec2 r = vec2(
+                        fbm(st * 1.8 + 2.2 * q + vec2(1.7, 9.2) + t * 0.5 + ripple),
+                        fbm(st * 1.8 + 2.2 * q + vec2(8.3, 2.8) - t * 0.4)
+                    );
+
+                    float f = fbm(st * 1.5 + 1.8 * r);
+
+                    // Palette: Deep Void, Royal Purple, Crimson Red
+                    vec3 voidCol = vec3(0.02, 0.012, 0.04);
+                    vec3 purpleCol = vec3(0.46, 0.14, 0.78);
+                    vec3 redCol = vec3(0.86, 0.11, 0.24);
+                    vec3 magentaGlow = vec3(0.75, 0.16, 0.58);
+
+                    vec3 col = mix(voidCol, purpleCol, smoothstep(0.25, 0.78, f));
+                    col = mix(col, redCol, smoothstep(0.42, 0.92, q.x) * 0.72);
+                    col += magentaGlow * pow(clamp(r.y, 0.0, 1.0), 3.0) * 0.42;
+
+                    // Interactive pointer glow
+                    col += mix(redCol, purpleCol, 0.5) * exp(-mouseDist * 3.8) * 0.35;
+
+                    // Keep contrast deep for crisp readability
+                    col *= 0.62;
+                    gl_FragColor = vec4(col, 1.0);
+                }
+            `;
+
+            function compile(type, src) {
+                const s = gl.createShader(type);
+                gl.shaderSource(s, src);
+                gl.compileShader(s);
+                return s;
+            }
+
+            const prog = gl.createProgram();
+            gl.attachShader(prog, compile(gl.VERTEX_SHADER, vertSrc));
+            gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fragSrc));
+            gl.linkProgram(prog);
+            gl.useProgram(prog);
+
+            const buf = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+
+            const posLoc = gl.getAttribLocation(prog, 'a_pos');
+            gl.enableVertexAttribArray(posLoc);
+            gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+            const uRes = gl.getUniformLocation(prog, 'u_res');
+            const uTime = gl.getUniformLocation(prog, 'u_time');
+            const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+            const uScroll = gl.getUniformLocation(prog, 'u_scroll');
+
+            function resizeShader() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+                canvas.width = Math.floor(window.innerWidth * dpr * 0.75);
+                canvas.height = Math.floor(window.innerHeight * dpr * 0.75);
+                gl.viewport(0, 0, canvas.width, canvas.height);
+            }
+
+            resizeShader();
+            window.addEventListener('resize', resizeShader);
+
+            const start = performance.now();
+            function renderShader(now) {
+                pointer.x += (pointer.tx - pointer.x) * 0.06;
+                pointer.y += (pointer.ty - pointer.y) * 0.06;
+                const scrollNorm = window.scrollY / Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+
+                gl.uniform2f(uRes, canvas.width, canvas.height);
+                gl.uniform1f(uTime, (now - start) * 0.001);
+                gl.uniform2f(uMouse, pointer.x, pointer.y);
+                gl.uniform1f(uScroll, scrollNorm);
+                gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+                requestAnimationFrame(renderShader);
+            }
+            requestAnimationFrame(renderShader);
+        })();
+
+        // 2. Interactive Glowing Particles (Purple & Red Embers + Cursor Links)
+        (function initParticles() {
+            const canvas = document.getElementById('particleCanvas');
+            const ctx = canvas.getContext('2d');
+            if (!ctx || reducedMotion) return;
+
+            let w = 0, h = 0;
+            const particles = [];
+
+            function setup() {
+                w = canvas.width = window.innerWidth;
+                h = canvas.height = window.innerHeight;
+                particles.length = 0;
+                const count = w < 768 ? 32 : 60;
+                for (let i = 0; i < count; i++) {
+                    const isRed = Math.random() > 0.48;
+                    particles.push({
+                        x: Math.random() * w,
+                        y: Math.random() * h,
+                        vx: (Math.random() - 0.5) * 0.35,
+                        vy: -0.18 - Math.random() * 0.42,
+                        r: 1.2 + Math.random() * 2.2,
+                        alpha: 0.35 + Math.random() * 0.5,
+                        color: isRed ? '239, 68, 68' : '168, 85, 247'
+                    });
+                }
+            }
+
+            setup();
+            window.addEventListener('resize', setup);
+
+            function draw() {
+                ctx.clearRect(0, 0, w, h);
+
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+
+                    // Subtle cursor repulsion
+                    const dx = p.x - pointer.px;
+                    const dy = p.y - pointer.py;
+                    const dist = Math.hypot(dx, dy);
+                    if (dist < 140 && dist > 1) {
+                        const force = (140 - dist) / 140;
+                        p.x += (dx / dist) * force * 1.4;
+                        p.y += (dy / dist) * force * 1.4;
+
+                        // Faint glowing link to cursor
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(pointer.px, pointer.py);
+                        ctx.strokeStyle = 'rgba(' + p.color + ', ' + (force * 0.25) + ')';
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+                    }
+
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+                    if (p.x < -10) p.x = w + 10;
+                    if (p.x > w + 10) p.x = -10;
+
+                    // Soft glow halo
+                    const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4.5);
+                    grad.addColorStop(0, 'rgba(' + p.color + ', ' + p.alpha + ')');
+                    grad.addColorStop(1, 'rgba(' + p.color + ', 0)');
+
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r * 4.5, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                requestAnimationFrame(draw);
+            }
+            requestAnimationFrame(draw);
+        })();
     </script>
 </body>
 
